@@ -2,8 +2,19 @@
 - Follow clean code principles
 - Don't repeat yourself
 - **Use Comments in English:** All comments and documentation must be written in English for consistency.
-- **Parameter Type-Hinting:** Always type-hint parameters for better clarity and validation.
+- **Parameter Type-Hinting and return type:** Always type-hint parameters for better clarity and validation and return type for functions:
+```php
+function calculateTotalPrice(float $price, float $taxRate): float
+{
+   //your code
+}
+```
+
 - **Getter and Setter Usage:** Instead of directly accessing object properties, use getters and setters to maintain encapsulation.
+```blade
+<h1>{{ $review->getTitle() }}</h1>
+<p>{{ $review->getDescription() }}</p>
+```
 - **Error Handling:** Wrap object creation and deletion in try-catch blocks to handle any potential errors gracefully. Example:
 ```php
 public function store(Request $request)
@@ -16,6 +27,15 @@ public function store(Request $request)
         // Handle error
     }
 }
+```
+
+- **Use Key-Value Format:** When working with arrays, always use the key-value format to improve clarity and prevent errors.
+```php
+$viewData = [
+    'title' => __('Title'),
+    'subtitle' => __('Subtitle'),
+    'reviews' => $reviews,
+];
 ```
 # 1. Controllers
 
@@ -52,11 +72,8 @@ public function validate(array $data): array
 * Extend from Layouts: All views should extend from a base layout, typically layouts.app. This ensures a consistent look and feel across the application.
 * Avoid Logic in Views: Business logic should not be present in views. Keep views focused on presentation, using Blade's control structures (@if, @foreach) sparingly and appropriately.
 * Pass Data from Controllers: Data used in views should be passed from controllers or view composers, not hardcoded into the view files.
-* Access information from model with its corresponding getters and setters. Example:
-```blade
-<h1>{{ $review->getTitle() }}</h1>
-<p>{{ $review->getDescription() }}</p>
-```
+* Access information from model with its corresponding getters and setters. 
+
 
 # 4. Routes
 * Route to Controllers: Every route must be associated with a controller method. Avoid using closures in route definitions, as they are harder to test and maintain.
@@ -70,14 +87,7 @@ Route::get('/instruments', 'App\Http\Controllers\InstrumentController@index')->n
 
 # Additional Suggestions
 
-- **Use Key-Value Format:** When working with arrays, always use the key-value format to improve clarity and prevent errors.
-```php
-$viewData = [
-    'title' => __('Title'),
-    'subtitle' => __('Subtitle'),
-    'reviews' => $reviews,
-];
-```
+
 
 - **Lang Tags:** Use language tags for translatable strings in the views. This ensures better maintainability and localization support.
 ```blade
