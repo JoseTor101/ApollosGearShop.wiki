@@ -15,19 +15,6 @@ function calculateTotalPrice(float $price, float $taxRate): float
 <h1>{{ $review->getTitle() }}</h1>
 <p>{{ $review->getDescription() }}</p>
 ```
-- **Error Handling:** Wrap object creation and deletion in try-catch blocks to handle any potential errors gracefully. Example:
-```php
-public function store(Request $request)
-{
-    $validatedData = $this->review->validate($request->all());
-    try {
-        $review = Review::create($validatedData);
-        // Handle success
-    } catch (Exception $e) {
-        // Handle error
-    }
-}
-```
 
 - **Use Key-Value Format:** When working with arrays, always use the key-value format to improve clarity and prevent errors.
 ```php
