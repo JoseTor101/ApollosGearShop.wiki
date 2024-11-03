@@ -28,7 +28,6 @@ $viewData = [
 * Avoid Business Logic in Controllers: Controllers should delegate business logic to service classes or models, keeping the controllers thin and focused on handling HTTP requests.
 
 # 2. Models
-* Validation Inside Model: Implement validation rules within the model instead of in the controller to promote reusability and clean code.
 * Getters and Setters: Access model attributes using getters and setters for encapsulation and maintainability.
 * Keep Models Clean: Models should only contain the properties and methods that relate to the database table they represent. Avoid placing business logic or heavy processing in models.
 
