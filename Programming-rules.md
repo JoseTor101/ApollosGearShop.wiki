@@ -1,6 +1,4 @@
 # General recommendations
-- Follow clean code principles
-- Don't repeat yourself
 - **Use Comments in English:** All comments and documentation must be written in English for consistency.
 - **Parameter Type-Hinting and return type:** Always type-hint parameters for better clarity and validation and return type for functions:
 ```php
@@ -25,15 +23,13 @@ $viewData = [
 ];
 ```
 # 1. Controllers
-
-* Validation Inside Model: Implement validation rules within the model instead of in the controller to promote reusability and clean code.
-* Getters and Setters: Access model attributes using getters and setters for encapsulation and maintainability.
-
 * Use Dependency Injection: Utilize Laravel's dependency injection for injecting services and dependencies into your controllers, avoiding the use of facades within methods whenever possible.
 * Follow RESTful Conventions: Adhere to RESTful principles by naming your controller methods appropriately (index, show, store, update, destroy).
 * Avoid Business Logic in Controllers: Controllers should delegate business logic to service classes or models, keeping the controllers thin and focused on handling HTTP requests.
 
 # 2. Models
+* Validation Inside Model: Implement validation rules within the model instead of in the controller to promote reusability and clean code.
+* Getters and Setters: Access model attributes using getters and setters for encapsulation and maintainability.
 * Keep Models Clean: Models should only contain the properties and methods that relate to the database table they represent. Avoid placing business logic or heavy processing in models.
 
 - Validation in Models: As a best practice, validate input data in models, ensuring that controllers only delegate tasks. For example: 
