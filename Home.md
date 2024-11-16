@@ -3,7 +3,6 @@ Welcome to the ApollosGearShop wiki!
 
 # Collaborators:
 
-- Dixón Calderón
 - Pablo Moreno
 - José Tordecilla
 - Jacobo Zuluaga
