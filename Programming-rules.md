@@ -61,9 +61,15 @@ public function validate(array $data): array
 * Use Eloquent Relationships: Leverage Eloquent's built-in relationship methods (e.g., `hasOne`, `belongsTo`, `hasMany`) to define relationships between models.
 * Mass Assignment Protection: Use `$fillable` or `$guarded` properties to protect against mass assignment vulnerabilities.
 * Scope Queries: Utilize query scopes for reusable query logic, making your queries more readable and reusable across the application.
+* Factories: Each model must have a factory file. Create one using: 
+
+```bash
+php artisan make:factory <modelName>Factory
+```
 
 # 2. Views
 
+* Folder management: Each model if intended to use in frontend, must have a separated folder for its views. Those folders must be named after the model.
 * Blade Templates Only: All views must be created using Blade templating engine. Do not mix PHP directly within Blade templates; use Blade's syntax instead.
 * Use layouts: Reusable code as headers and footer must go inside a layout, located at resources/views/layouts
 * Avoid Logic in Views: Business logic should not be present in views. Keep views focused on presentation, using Blade's control structures (@if, @foreach) sparingly and appropriately.
@@ -81,18 +87,19 @@ $viewData = [
 
 return view('review.index')->with('viewData', $viewData);
 ```
-* Use Dependency Injection: Utilize Laravel's dependency injection for injecting services and dependencies into your controllers, avoiding the use of facades within methods whenever possible.
 * Follow RESTful Conventions: Adhere to RESTful principles by naming your controller methods appropriately (index, show, store, update, destroy).
-* Avoid Business Logic in Controllers: Controllers should delegate business logic to service classes or models, keeping the controllers thin and focused on handling HTTP requests.
+* Avoid Business Logic in Controllers: Controllers should delegate business logic to service classes, utils or models, keeping the controllers thin and focused on handling HTTP requests.
 
 # 4. Routes
+* RESTful Routes: Define routes following RESTful conventions, keeping route definitions concise and meaningful.
+* Named Routes: Always use named routes for easier referencing and maintenance within views and controllers.
 * Route to Controllers: Every route must be associated with a controller method. Avoid using closures in route definitions, as they are harder to test and maintain.
 * Access controller sintax: We prefer static names, example: 
 Example:
 ```php
 Route::get('/instruments', 'App\Http\Controllers\InstrumentController@index')->name('instrument.index');
 ```
-* Security groups: Instead of verifying authentication in each route, create checkgroups with middlewares in the web.php file
+* Security groups: Instead of verifying authentication in each route, create checkgroups with middlewares in the web.php file to handle the per
 ```php
 
 
@@ -101,10 +108,82 @@ Route::middleware([CheckGroup::class . ':user'])->group(function () {
 Route::middleware([CheckGroup::class.':admin'])->group(function () {
 }
 
+```
+
+# 5. Migrations
+* Model creation: On model creation add a new migration file, such file must contain model's attributes and relationships. 
+Remember, to create a new migration run
+```bash
+php artisan make:migration migration_name
+```
+Model migration example:
+```php
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        if (!Schema::hasTable('instruments')) {
+            Schema::create('instruments', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('description');
+                $table->string('category');
+                $table->string('brand');
+                $table->integer('price');
+                $table->float('reviewSum')->default(0); 
+                $table->integer('numberOfReviews')->default(0);
+                $table->integer('quantity')->default(1);
+                $table->string('image');
+                $table->timestamps();
+
+            });
+        }
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('instruments');
+    }
+};
 
 ```
-* RESTful Routes: Define routes following RESTful conventions, keeping route definitions concise and meaningful.
-* Named Routes: Always use named routes for easier referencing and maintenance within views and controllers.
+
+* Model changes: Each change in model attributes must be accompanied with a migration file, with a sintax as shown below:
+```php
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            if (! Schema::hasColumn('users', 'role')) {
+                $table->string('role')->default('user');
+            }
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropColumn('role');
+            //
+        });
+    }
+};
+
+```
 
 # Additional Suggestions
 
