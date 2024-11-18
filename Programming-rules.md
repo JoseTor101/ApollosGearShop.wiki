@@ -75,7 +75,11 @@ php artisan make:factory <modelName>Factory
 * Avoid Logic in Views: Business logic should not be present in views. Keep views focused on presentation, using Blade's control structures (@if, @foreach) sparingly and appropriately.
 * Pass Data from Controllers: Data used in views should be passed from controllers or view composers, not hardcoded into the view files.
 * Access information from model with its corresponding getters and setters. 
-
+* Getter and Setter Usage: Instead of directly accessing object properties, use getters and setters to maintain encapsulation.
+```blade
+<h1>{{ $review->getTitle() }}</h1>
+<p>{{ $review->getDescription() }}</p>
+```
 # 3. Controllers
 - Pass data to views using viewData array: use the key-value in viewData array to pass data from controller to view.
 ```php
@@ -89,6 +93,13 @@ return view('review.index')->with('viewData', $viewData);
 ```
 * Follow RESTful Conventions: Adhere to RESTful principles by naming your controller methods appropriately (index, show, store, update, destroy).
 * Avoid Business Logic in Controllers: Controllers should delegate business logic to service classes, utils or models, keeping the controllers thin and focused on handling HTTP requests.
+* Parameter Type-Hinting and return type: Always type-hint parameters for better clarity and validation and return type for functions:
+```php
+function calculateTotalPrice(float $price, float $taxRate): float
+{
+   //your code
+}
+```
 
 # 4. Routes
 * RESTful Routes: Define routes following RESTful conventions, keeping route definitions concise and meaningful.
