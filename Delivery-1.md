@@ -22,5 +22,7 @@ Class diagram
 
 Architecture diagram
 --
-![Architecture diagram](https://github.com/JoseTor101/ApollosGearShop/blob/master/wiki/delivery1/architecture_diagram.jpg)
+![diagrama de arquitectura](https://github.com/user-attachments/assets/99175deb-7fc6-41e2-902b-43c3034067ef)
+
+
 
